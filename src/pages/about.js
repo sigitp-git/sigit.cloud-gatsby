@@ -159,6 +159,15 @@ const About = ({ data }) => {
             {" "}
             o Patents PDF
           </a>
+          <br />
+          <a
+            href={`https://www.google.com/maps/contrib/104248641490853758387`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {" "}
+            o Google Reviews
+          </a>
         </p>
       </div>
       <div style={{ display: `flex`, marginBottom: `2rem` }}>

@@ -7,6 +7,16 @@ Which US public university offers the best value for Computer Science in 2026? I
 
 The answer: **UCLA**.
 
+## Update (Sept 21, 2026): UCLA Named #1 Public University in the US
+
+Since this post first went up, UCLA has picked up the two biggest public university crowns in the country. As of September 21, 2026, UCLA is ranked the No. 1 public university in the US by both <a href="https://www.usnews.com/best-colleges/rankings/national-universities/top-public" target="_blank" rel="noopener noreferrer">U.S. News & World Report</a> and <a href="https://www.niche.com/colleges/search/top-public-universities/" target="_blank" rel="noopener noreferrer">Niche</a>.
+
+In the newly released <a href="https://www.universityofcalifornia.edu/news/university-of-california-best-public-university-2027-us-news-best-colleges-rankings" target="_blank" rel="noopener noreferrer">2027 U.S. News Best Colleges rankings</a>, UCLA <a href="https://newsroom.ucla.edu/releases/ucla-top-ranked-public-university-in-nation-2026" target="_blank" rel="noopener noreferrer">was named the nation's No. 1 public university</a>, tied with UC Berkeley at the top. Both campuses also share the No. 20 spot among all national universities, public or private, alongside Notre Dame. A UC campus has held the No. 1 public spot on the U.S. News list every year since its 1999 edition. UCLA was also rated the top public university for military veterans, a distinction it has earned nine times in the past decade, and it ranked highest in social mobility among the nation's top 25 universities. Five UC campuses landed in the top 10 public universities, and its undergraduate programs in computer science, engineering, psychology, economics, and teaching all ranked in the top 10 among public universities.
+
+Niche tells the same story. In its <a href="https://www.niche.com/colleges/search/top-public-universities/" target="_blank" rel="noopener noreferrer">2027 Top Public Universities in America</a> ranking, UCLA reclaimed the No. 1 public spot, moving back ahead of the University of Michigan, which had edged it out to No. 2 the year before. Niche also named UCLA No. 1 for best college campus and best college food, and best in the country for Hispanic students and for Asian American, Native American, and Pacific Islander students. On Niche's overall best colleges list spanning both public and private schools, UCLA climbed to No. 17, up from No. 20 the prior year.
+
+Two independent rankings, using different methodologies, arriving at the same conclusion. For a CS student weighing where to spend four years, that consensus reinforces the core argument of this post: UCLA delivers elite academics and the best all-around student experience at a public university price.
+
 ## #1 Best College Campus in America
 
 Before we get to the CS rankings, UCLA was just ranked the <a href="https://nypost.com/2026/04/22/us-news/ucla-ranked-as-the-best-college-campus-in-the-united-states/" target="_blank" rel="noopener noreferrer">#1 best college campus in the United States</a> by <a href="https://www.niche.com/colleges/search/best-college-campuses/" target="_blank" rel="noopener noreferrer">Niche</a>, beating out hundreds of institutions nationwide. Located in LA's Westwood neighborhood, UCLA's 419-acre campus is often described as a "college in a garden." It also ranked #1 for <a href="https://newsroom.ucla.edu/stories/9-reasons-ucla-dining-is-the-best-in-the-nation" target="_blank" rel="noopener noreferrer">best food on a college campus</a>. Student reviews played a major role, and they paint a largely positive picture.
@@ -19,7 +29,7 @@ This matters for CS students: four years is a long time. Where you live, eat, an
 
 UCLA is the <a href="https://apb.ucla.edu/campus-statistics/admissions" target="_blank" rel="noopener noreferrer">most applied-to university in the United States</a>. For Fall 2026, <a href="https://newsroom.ucla.edu/stories/uclabound-admitted-students-reactions-2026" target="_blank" rel="noopener noreferrer">nearly 147,000 first-year students and roughly 31,000 transfer students</a> (about 178,000 total) applied for admission. For Fall 2025, the total reached <a href="https://apb.ucla.edu/campus-statistics/admissions" target="_blank" rel="noopener noreferrer">173,374 applications</a>, 145,086 from prospective freshmen and 28,288 from transfer students.
 
-This isn't a one-year spike. UCLA has held the title of most applied-to university for years running, and it has been <a href="https://newsroom.ucla.edu/stories/ucla-number-one-for-a-reason" target="_blank" rel="noopener noreferrer">ranked the best public university in the nation for eight straight years</a>. The overall acceptance rate sits at about 9%, and for Computer Science it drops to <a href="https://www.sfchronicle.com/projects/2025/uc-acceptance-rate-by-major-csu/" target="_blank" rel="noopener noreferrer">3-4%</a>.
+This isn't a one-year spike. UCLA has held the title of most applied-to university for years running, and in the <a href="https://newsroom.ucla.edu/releases/ucla-top-ranked-public-university-in-nation-2026" target="_blank" rel="noopener noreferrer">2027 U.S. News Best Colleges rankings released September 21, 2026</a>, it was once again named the No. 1 public university in the nation, tied with UC Berkeley. The overall acceptance rate sits at about 9%, and for Computer Science it drops to <a href="https://www.sfchronicle.com/projects/2025/uc-acceptance-rate-by-major-csu/" target="_blank" rel="noopener noreferrer">3-4%</a>.
 
 The demand speaks for itself: students across the country and around the world see UCLA as a top choice, and the numbers back it up.
 
@@ -142,7 +152,7 @@ For CS students, this means UCLA isn't just a place to learn. It's a launchpad, 
 
 ## Key Takeaways
 
-1. **UCLA is the best-value US public CS program**: #18 globally, #2 among US publics, #1 campus in America, at one-quarter the tuition of top private schools.
+1. **UCLA is the best-value US public CS program**: #18 globally for CS, #1 public university in the nation per both <a href="https://newsroom.ucla.edu/releases/ucla-top-ranked-public-university-in-nation-2026" target="_blank" rel="noopener noreferrer">U.S. News</a> and <a href="https://www.niche.com/colleges/search/top-public-universities/" target="_blank" rel="noopener noreferrer">Niche</a> as of September 2026, #1 campus in America, at one-quarter the tuition of top private schools.
 2. **Private schools cost 4x more for ~3-6 extra ranking points**: MIT, Stanford, and CMU are world-class, but the value proposition of UCLA and Berkeley is hard to beat.
 3. **UT Austin and UIUC are strong but lopsided**: excellent Industry and Research scores, but significantly weaker International Outlook and Teaching.
 4. **The UC system dominates US public CS**: four UC schools in the top 80 globally. No other state system comes close.
@@ -155,7 +165,7 @@ I attended UCLA Bruin Day 2026 and brought my camera along. Here are some photos
 
 ## Data Sources
 
-- CS Rankings: <a href="https://www.timeshighereducation.com/world-university-rankings/2026/subject-ranking/computer-science" target="_blank" rel="noopener noreferrer">Times Higher Education World University Rankings 2026 — Computer Science</a> (1,165 universities)
+- CS Rankings: <a href="https://www.timeshighereducation.com/world-university-rankings/2026/subject-ranking/computer-science" target="_blank" rel="noopener noreferrer">Times Higher Education World University Rankings 2026, Computer Science</a> (1,165 universities)
 - Campus Rankings: <a href="https://www.niche.com/colleges/search/best-college-campuses/" target="_blank" rel="noopener noreferrer">Niche Best College Campuses 2026</a> via <a href="https://nypost.com/2026/04/22/us-news/ucla-ranked-as-the-best-college-campus-in-the-united-states/" target="_blank" rel="noopener noreferrer">NY Post</a>
 - Campus Food: <a href="https://newsroom.ucla.edu/stories/9-reasons-ucla-dining-is-the-best-in-the-nation" target="_blank" rel="noopener noreferrer">9 Reasons UCLA Dining is the Best in the Nation</a> (UCLA Newsroom)
 - UC Acceptance Rates by Major: <a href="https://www.sfchronicle.com/projects/2025/uc-acceptance-rate-by-major-csu/" target="_blank" rel="noopener noreferrer">SF Chronicle UC Acceptance Rate Data</a>
@@ -169,7 +179,10 @@ I attended UCLA Bruin Day 2026 and brought my camera along. Here are some photos
 - UCLA Alumni Founded LA Companies: <a href="https://www.builtinla.com/articles/ucla-alumni-founded-la-companies" target="_blank" rel="noopener noreferrer">28 UCLA Alumni Who Founded Major LA Tech Companies</a> (Built In LA)
 - UCLA Admissions Statistics: <a href="https://apb.ucla.edu/campus-statistics/admissions" target="_blank" rel="noopener noreferrer">UCLA Academic Planning and Budget - Admissions</a>
 - UCLA Fall 2026 Admissions: <a href="https://newsroom.ucla.edu/stories/uclabound-admitted-students-reactions-2026" target="_blank" rel="noopener noreferrer">Students Share Joy at Being Admitted to UCLA</a> (UCLA Newsroom)
-- UCLA #1 Public University: <a href="https://newsroom.ucla.edu/stories/ucla-number-one-for-a-reason" target="_blank" rel="noopener noreferrer">UCLA: #1 for a Reason</a> (UCLA Newsroom, September 2024)
+- UCLA #1 Public University (U.S. News 2027): <a href="https://newsroom.ucla.edu/releases/ucla-top-ranked-public-university-in-nation-2026" target="_blank" rel="noopener noreferrer">UCLA is the Nation's No. 1 Public University</a> (UCLA Newsroom, September 2026)
+- U.S. News Top Public Universities: <a href="https://www.usnews.com/best-colleges/rankings/national-universities/top-public" target="_blank" rel="noopener noreferrer">U.S. News & World Report - Top Public Schools</a>
+- UC System Rankings (U.S. News 2027): <a href="https://www.universityofcalifornia.edu/news/university-of-california-best-public-university-2027-us-news-best-colleges-rankings" target="_blank" rel="noopener noreferrer">University of California - Best Public University in the 2027 U.S. News Rankings</a>
+- Niche Top Public Universities: <a href="https://www.niche.com/colleges/search/top-public-universities/" target="_blank" rel="noopener noreferrer">Niche 2027 Top Public Universities in America</a>
 - UCLA Housing Guarantee: <a href="https://newsroom.ucla.edu/releases/expanded-housing-guarantee-ucla-undergraduates" target="_blank" rel="noopener noreferrer">UCLA Becomes First UC to Guarantee All Undergraduates Campus Housing</a> (UCLA Newsroom)
 - Tuition Data: Official university cost of attendance pages for 2025-2026 academic year
 
