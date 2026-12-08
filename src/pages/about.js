@@ -11,7 +11,7 @@ const About = ({ data }) => {
     <Layout>
       <h2>About</h2>
       <b>Sigit Priyanggoro</b>
-      <br />Principal Solutions Architect, Telco Networks at Amazon Web Services
+      <br />Principal Solutions Architect, Networks and Agentic AI at Amazon Web Services
       <br />
       <br />
       <div
@@ -143,7 +143,7 @@ const About = ({ data }) => {
           </a>
           <br />
           <a
-            href={`https://patents.justia.com/inventor/sigit-priyanggoro`}
+            href={`https://patents.google.com/?q=(priyanggoro)&inventor=Sigit+Priyanggoro`}
             target="_blank"
             rel="noopener noreferrer"
           >

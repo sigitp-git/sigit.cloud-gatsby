@@ -2,7 +2,7 @@ module.exports = {
   siteMetadata: {
     title: 'sigit.cloud',
     author: 'Sigit Priyanggoro',
-    work: 'Product and Solutions Architect, EC2 Edge',
+    work: 'Principal Solutions Architect, Networks and Agentic AI',
     company: 'Amazon Web Services',
     city: 'Dallas',
     description:
