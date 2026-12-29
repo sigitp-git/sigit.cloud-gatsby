@@ -1,28 +1,28 @@
 customHeaders:
-  # Let browsers reuse images for 30 days instead of downloading them again.
+  # Let browsers reuse images for 1 year instead of downloading them again.
   # Matches image files only, so HTML pages still update right away.
-  # When replacing a photo, use a new file name so returning visitors see the new one.
+  # When replacing a photo, use a new file name so returning visitors see the new one (otherwise they may see the old one for up to a year).
   - pattern: '**/*.jpg'
     headers:
       - key: 'Cache-Control'
-        value: 'public, max-age=2592000'
+        value: 'public, max-age=31536000'
   - pattern: '**/*.JPG'
     headers:
       - key: 'Cache-Control'
-        value: 'public, max-age=2592000'
+        value: 'public, max-age=31536000'
   - pattern: '**/*.jpeg'
     headers:
       - key: 'Cache-Control'
-        value: 'public, max-age=2592000'
+        value: 'public, max-age=31536000'
   - pattern: '**/*.JPEG'
     headers:
       - key: 'Cache-Control'
-        value: 'public, max-age=2592000'
+        value: 'public, max-age=31536000'
   - pattern: '**/*.png'
     headers:
       - key: 'Cache-Control'
-        value: 'public, max-age=2592000'
+        value: 'public, max-age=31536000'
   - pattern: '**/*.PNG'
     headers:
       - key: 'Cache-Control'
-        value: 'public, max-age=2592000'
+        value: 'public, max-age=31536000'

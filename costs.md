@@ -17,7 +17,7 @@ Sources:
   - deleted an unused hosted zone for an old domain (saves $6/year)
   - deleted the old EFS file system
   - compressed the site's static images
-  - added 30-day browser caching for images (live at the next Amplify deploy)
+  - added 1-year browser caching for images (live at the next Amplify deploy)
   - set a $5/month budget alert
 - Expected normal month from January 2027: about **$1.20**, mostly Amplify data transfer ($0.60 to $0.80) and Route 53 ($0.51). That's about $40/year with the domain.
 
@@ -29,7 +29,7 @@ Sources:
 | 2026-12-29 | Deleted an unused Route 53 hosted zone for an old domain | Saves $0.50/month ($6/year) from January 2027. The domain had no name servers on the public internet, and its records pointed to an old Wix site. A backup of its records was saved in the CloudShell home folder, which CloudShell deletes after 120 days without use. |
 | 2026-12-29 | Deleted an old EFS file system (1 MB, created 2018) and its 6 mount targets | Saves about $0.0036/year. Cleanup only. |
 | 2026-12-29 | Compressed images in `static/`: resized to at most 2000 px on the long side, JPEG quality 82, kept only when at least 10% smaller. Converted 8 PNGs to JPEG. Kept `gallery/IMG_8774.PNG` at full original size. | `static/` 126.0 MB → 104.9 MB (−17%). `gallery/` 27 MB → 15 MB (−44%). Lowers Amplify data transfer for every visitor. Pushed and deployed in commit `91a219f`. |
-| 2026-12-29 | Added `customHttp.yml`: `Cache-Control: public, max-age=2592000` (30 days) on all `.jpg`, `.jpeg`, and `.png` files, in both letter cases. HTML pages are not cached this way. | Repeat visitors reuse images instead of downloading them again. Pushed with `[skip-cd]`, so it **takes effect at the next Amplify deploy**, the next push without `[skip-cd]`. |
+| 2026-12-29 | Added `customHttp.yml`: `Cache-Control: public, max-age=31536000` (1 year) on all `.jpg`, `.jpeg`, and `.png` files, in both letter cases. HTML pages are not cached this way. | Repeat visitors reuse images instead of downloading them again. Pushed with `[skip-cd]`, so it **takes effect at the next Amplify deploy**, the next push without `[skip-cd]`. |
 
 ## Monthly bill by service (USD)
 
@@ -170,12 +170,12 @@ What's left, ordered by savings.
 
 ### 2. Browser caching headers for images (done 2026-12-29, live at the next deploy)
 
-- `customHttp.yml` in the repo root sets `Cache-Control: public, max-age=2592000` (30 days) on image files (`**/*.jpg`, `**/*.JPG`, `**/*.jpeg`, `**/*.JPEG`, `**/*.png`, `**/*.PNG`).
+- `customHttp.yml` in the repo root sets `Cache-Control: public, max-age=31536000` (1 year) on image files (`**/*.jpg`, `**/*.JPG`, `**/*.jpeg`, `**/*.JPEG`, `**/*.png`, `**/*.PNG`).
 - The patterns match image extensions instead of folders, so the gallery and street photography HTML pages still update right away.
 - It was pushed with `[skip-cd]`, so Amplify didn't deploy. The headers take effect at the next normal push.
 - If headers are also set in the Amplify console, `customHttp.yml` replaces them.
-- Check after the next deploy: `curl -sI https://sigit.cloud/gallery/IMG_8774.PNG | grep -i cache-control` should show `max-age=2592000`.
-- Trade-off: after replacing an image under the same name, returning visitors may see the old one for up to 30 days. Use a new file name when replacing.
+- Check after the next deploy: `curl -sI https://sigit.cloud/gallery/IMG_8774.PNG | grep -i cache-control` should show `max-age=31536000`. Before the change it showed Amplify's default, `public, max-age=0, s-maxage=31536000` (browsers recheck every visit; only the CDN caches).
+- Trade-off: after replacing an image under the same name, returning visitors may see the old one for up to a year. Use a new file name when replacing.
 
 ### 3. Compress further, if needed (not done)
 
