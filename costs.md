@@ -17,6 +17,7 @@ Sources:
   - deleted an unused hosted zone for an old domain (saves $6/year)
   - deleted the old EFS file system
   - compressed the site's static images
+  - added 30-day browser caching for images (live at the next Amplify deploy)
   - set a $5/month budget alert
 - Expected normal month from January 2027: about **$1.20**, mostly Amplify data transfer ($0.60 to $0.80) and Route 53 ($0.51). That's about $40/year with the domain.
 
@@ -27,7 +28,8 @@ Sources:
 | 2026-12-29 | Created AWS Budget `sigit-cloud-monthly-5usd`: $5/month, email alerts at actual 80% ($4), actual 100% ($5), and forecast above 100% | Free. Expect alerts every November from the $26 domain renewal. |
 | 2026-12-29 | Deleted an unused Route 53 hosted zone for an old domain | Saves $0.50/month ($6/year) from January 2027. The domain had no name servers on the public internet, and its records pointed to an old Wix site. A backup of its records was saved in the CloudShell home folder, which CloudShell deletes after 120 days without use. |
 | 2026-12-29 | Deleted an old EFS file system (1 MB, created 2018) and its 6 mount targets | Saves about $0.0036/year. Cleanup only. |
-| 2026-12-29 | Compressed images in `static/`: resized to at most 2000 px on the long side, JPEG quality 82, kept only when at least 10% smaller. Converted 8 PNGs to JPEG. Kept `gallery/IMG_8774.PNG` at full original size. | `static/` 126.0 MB → 104.9 MB (−17%). `gallery/` 27 MB → 15 MB (−44%). Lowers Amplify data transfer for every visitor. **Not pushed yet** at the time of writing. |
+| 2026-12-29 | Compressed images in `static/`: resized to at most 2000 px on the long side, JPEG quality 82, kept only when at least 10% smaller. Converted 8 PNGs to JPEG. Kept `gallery/IMG_8774.PNG` at full original size. | `static/` 126.0 MB → 104.9 MB (−17%). `gallery/` 27 MB → 15 MB (−44%). Lowers Amplify data transfer for every visitor. Pushed and deployed in commit `91a219f`. |
+| 2026-12-29 | Added `customHttp.yml`: `Cache-Control: public, max-age=2592000` (30 days) on all `.jpg`, `.jpeg`, and `.png` files, in both letter cases. HTML pages are not cached this way. | Repeat visitors reuse images instead of downloading them again. Pushed with `[skip-cd]`, so it **takes effect at the next Amplify deploy**, the next push without `[skip-cd]`. |
 
 ## Monthly bill by service (USD)
 
@@ -162,20 +164,23 @@ Any outside link to the old `.png` addresses stops working once this is deployed
 
 What's left, ordered by savings.
 
-### 1. Push the compressed images (pending)
+### 1. Push the compressed images (done 2026-12-29)
 
-- The compression is only local until it is committed and pushed. Expect Amplify data transfer to drop by roughly the share of traffic that goes to gallery pages.
+- Pushed in commit `91a219f`. Compare January 2027 Amplify data transfer with December 2026 (5.93 GB, $0.89) to see the effect.
 
-### 2. Add browser caching headers for images (not done)
+### 2. Browser caching headers for images (done 2026-12-29, live at the next deploy)
 
-- Amplify supports custom HTTP headers in the repo (`customHttp.yml`).
-- A long `Cache-Control` on `/gallery/*` and `/streetphotography*/*` lets repeat visitors reuse photos instead of downloading them again.
-- Trade-off: after replacing an image under the same name, returning visitors may see the old one until the cache expires. Use a new file name when replacing.
+- `customHttp.yml` in the repo root sets `Cache-Control: public, max-age=2592000` (30 days) on image files (`**/*.jpg`, `**/*.JPG`, `**/*.jpeg`, `**/*.JPEG`, `**/*.png`, `**/*.PNG`).
+- The patterns match image extensions instead of folders, so the gallery and street photography HTML pages still update right away.
+- It was pushed with `[skip-cd]`, so Amplify didn't deploy. The headers take effect at the next normal push.
+- If headers are also set in the Amplify console, `customHttp.yml` replaces them.
+- Check after the next deploy: `curl -sI https://sigit.cloud/gallery/IMG_8774.PNG | grep -i cache-control` should show `max-age=2592000`.
+- Trade-off: after replacing an image under the same name, returning visitors may see the old one for up to 30 days. Use a new file name when replacing.
 
 ### 3. Compress further, if needed (not done)
 
 - About 200 images are 250 to 500 KB at up to 2000 px.
-- Going to 1600 px or quality 75 would roughly halve them, with a visible quality cost on a photography site. Worth it only if data transfer stays high after items 1 and 2.
+- Going to 1600 px or quality 75 would roughly halve them, with a visible quality cost on a photography site. Worth it only if data transfer stays high in January and February 2027, after items 1 and 2.
 
 ### 4. Look at the domain renewal. Up to $26/year, the biggest line
 
