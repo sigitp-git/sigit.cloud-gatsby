@@ -31,5 +31,9 @@ Learn more:
 - [Quick for industries, AWS Quick User Guide](https://docs.aws.amazon.com/quick/latest/userguide/quick-for-industries.html)
 - [Announcement: AWS Quick now includes specialized plugins, agents, skills, and connectors for industry verticals (Preview)](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-for-industry-verticals-preview/)
 
+Watch the session recording [**here**](https://www.youtube.com/watch?v=V-YQvYLKTxw).
+
+[![IND3349 session recording](./01-title-slide.png)](https://www.youtube.com/watch?v=V-YQvYLKTxw "")
+
 **Disclaimer**
 https://sigit.cloud/disclaimer/
