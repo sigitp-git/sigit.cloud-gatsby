@@ -18,7 +18,7 @@ Sources:
   - deleted the old EFS file system
   - compressed the site's static images
   - added 1-year browser caching for images (live and checked)
-  - set a $5/month budget alert
+  - set a $5/month budget alert and Cost Anomaly Detection
 - Expected normal month from January 2027: about **$1.20**, mostly Amplify data transfer ($0.60 to $0.80) and Route 53 ($0.51). That's about $40/year with the domain.
 
 ## Progress log
@@ -26,6 +26,7 @@ Sources:
 | Date | Change | Effect |
 |---|---|---|
 | 2026-12-29 | Created AWS Budget `sigit-cloud-monthly-5usd`: $5/month, email alerts at actual 80% ($4), actual 100% ($5), and forecast above 100% | Free. Expect alerts every November from the $26 domain renewal. |
+| 2026-12-29 | Set up Cost Anomaly Detection: monitor `sigit-cloud-services` (type DIMENSIONAL, by SERVICE) with subscription `sigit-cloud-daily-anomalies`, which sends a daily email when one service's cost impact is $0.50 or more | Free. The threshold is $0.50 because December's Amplify jump was about $0.60 above normal. The monitor needs time to learn normal spending and may not flag changes this small, so the budget remains the main alert. |
 | 2026-12-29 | Deleted an unused Route 53 hosted zone for an old domain | Saves $0.50/month ($6/year) from January 2027. The domain had no name servers on the public internet, and its records pointed to an old Wix site. A backup of its records was saved in the CloudShell home folder, which CloudShell deletes after 120 days without use. |
 | 2026-12-29 | Deleted an old EFS file system (1 MB, created 2018) and its 6 mount targets | Saves about $0.0036/year. Cleanup only. |
 | 2026-12-29 | Compressed images in `static/`: resized to at most 2000 px on the long side, JPEG quality 82, kept only when at least 10% smaller. Converted 8 PNGs to JPEG. Kept `gallery/IMG_8774.PNG` at full original size. | `static/` 126.0 MB → 104.9 MB (−17%). `gallery/` 27 MB → 15 MB (−44%). Lowers Amplify data transfer for every visitor. Pushed and deployed in commit `91a219f`. |
@@ -202,7 +203,7 @@ What's left, ordered by savings.
 ## Guardrails
 
 - **AWS Budget `sigit-cloud-monthly-5usd`** (created 2026-12-29): $5/month cost budget with email alerts at actual 80%, actual 100%, and forecast above 100%.
-- **Cost Anomaly Detection:** not set up yet. It's free and flags unusual jumps by service.
+- **Cost Anomaly Detection** (set up 2026-12-29): monitor `sigit-cloud-services` watches each service. Subscription `sigit-cloud-daily-anomalies` sends a daily email when one service's cost impact is $0.50 or more. Free. It may not flag very small changes while it learns normal spending.
 - **Amplify usage alerts:** Amplify emails at 50%, 80%, and 100% of an allowance.
 - **Cost Explorer API calls cost $0.01 each.** Use the console for routine checks.
 
@@ -218,6 +219,10 @@ aws route53 list-hosted-zones --query 'HostedZones[].Name' --output text
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 aws budgets describe-budgets --account-id "$ACCOUNT_ID" \
   --query 'Budgets[].[BudgetName,BudgetLimit.Amount,CalculatedSpend.ActualSpend.Amount]' --output table
+
+# Cost Anomaly Detection subscription
+aws ce get-anomaly-subscriptions --region us-east-1 \
+  --query 'AnomalySubscriptions[].[SubscriptionName,Frequency,ThresholdExpression.Dimensions.Values[0]]' --output table
 
 # Amplify cost by usage type, this month ($0.01 per call)
 START=$(date +%Y-%m-01); END=$(date -d tomorrow +%F)
